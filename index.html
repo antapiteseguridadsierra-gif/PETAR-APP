@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>PETAR · Registrar y Auditar</title>
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#0A1724">
+<meta name="theme-color" content="#1B3550">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -226,12 +226,12 @@ select{appearance:none;-webkit-appearance:none;background-image:linear-gradient(
    Colores sobrios, sin neón ni brillos; tipografía Inter ordenada. */
 :root{
   --cyan:#4CB3E0; --cyan2:#2E8FBF; --yellow:#E2B23C; --yellow2:#C99A2E;
-  --bg:#0A1724; --bg2:#0E1D2D; --card:#112233; --card2:#18304A;
-  --text:#E9EEF3; --muted:#93A6B8; --line:#233D55; --err:#E5566B; --ok:#3DBE8B;
-  --field:#0C1B2A; --r:14px; --ink:#06131F;
+  --bg:#1B3550; --bg2:#1F3B59; --card:#244465; --card2:#2D5277;
+  --text:#F2F6FA; --muted:#B4C6D6; --line:#3A6188; --err:#F0647A; --ok:#45CC96;
+  --field:#1C3854; --r:14px; --ink:#0A1A2A;
 }
 body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:15px;line-height:1.45;
-  background:radial-gradient(1100px 520px at 0% -10%,rgba(76,179,224,.07),transparent 60%),var(--bg);background-attachment:fixed;
+  background:linear-gradient(180deg,#21405F 0%,var(--bg) 420px),var(--bg);background-attachment:fixed;
   -webkit-font-smoothing:antialiased}
 b,strong{font-weight:700}
 /* barra de avance */
@@ -243,7 +243,7 @@ b,strong{font-weight:700}
 .net i,.net.off i,.net.err i{box-shadow:none}
 .net button{background:var(--yellow);color:var(--ink)}
 /* encabezado */
-.hero{border-radius:18px;background:linear-gradient(160deg,#13283C 0%,#0E1F31 100%);border:1px solid var(--line);box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.hero{border-radius:18px;background:linear-gradient(160deg,#2A4D70 0%,#21405F 100%);border:1px solid var(--line);box-shadow:0 10px 30px rgba(0,0,0,.25)}
 .hero::after{display:none}
 .hero-top{padding:20px 22px;gap:20px}
 .logo{border-radius:12px;padding:8px 12px;box-shadow:0 2px 10px rgba(0,0,0,.25)}
@@ -272,9 +272,9 @@ b,strong{font-weight:700}
 /* campos */
 input[type=text],input[type=email],input[type=date],select,textarea{background:var(--field);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:16px}
 input:focus,select:focus,textarea:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(76,179,224,.15)}
-input::placeholder,textarea::placeholder{color:#62788D}
+input::placeholder,textarea::placeholder{color:#8EA6BC}
 .combo.has-value .field input{border-color:var(--cyan2);color:var(--text);font-weight:600}
-.list{background:#0F2132;border:1px solid var(--line);border-radius:12px;box-shadow:0 16px 36px rgba(0,0,0,.45)}
+.list{background:#21405F;border:1px solid var(--line);border-radius:12px;box-shadow:0 16px 36px rgba(0,0,0,.45)}
 .opt{font-size:14.5px;border-bottom-color:rgba(35,61,85,.6)}
 .opt .n{color:var(--muted);font-weight:600}
 .opt.active,.opt:hover{background:rgba(76,179,224,.10)}
@@ -315,7 +315,7 @@ input::placeholder,textarea::placeholder{color:#62788D}
 .modal .box{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 24px 60px rgba(0,0,0,.5)}
 .modal h3{font-family:Inter,sans-serif;font-size:18px;font-weight:700;text-transform:none}
 .modal .mv{background:var(--field);border:1px solid var(--cyan2);color:var(--text)}
-.toast{background:#13283C;border:1px solid var(--line);border-left:4px solid var(--cyan);border-radius:10px;font-weight:500;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.toast{background:#2A4D70;border:1px solid var(--line);border-left:4px solid var(--cyan);border-radius:10px;font-weight:500;box-shadow:0 10px 30px rgba(0,0,0,.4)}
 .toast.bad{border-color:var(--line);border-left-color:var(--err)}
 .install{border:1px solid var(--line);background:var(--card);border-radius:12px}
 /* resultado */
@@ -361,6 +361,22 @@ input::placeholder,textarea::placeholder{color:#62788D}
   .reset{background:var(--bg2)}
 }
 @media (hover:none){ .tabs button:not(.on):hover{background:none;color:var(--muted)} }
+
+/* ===== listas a pantalla completa en celular / tablet ===== */
+.sheet-head{display:none}
+html.noscroll,html.noscroll body{overflow:hidden}
+.combo.sheet{position:fixed;inset:0;z-index:95;background:var(--bg);display:flex;flex-direction:column;
+  padding:calc(env(safe-area-inset-top) + 12px) 14px calc(env(safe-area-inset-bottom) + 12px)}
+.combo.sheet .sheet-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.combo.sheet .sheet-head b{font-size:16px;font-weight:700;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sheet-x{flex:none;background:var(--card2);color:var(--text);border:0;border-radius:10px;padding:10px 14px;font:600 14px Inter,sans-serif;cursor:pointer}
+.combo.sheet .list{position:static;display:block;flex:1 1 auto;min-height:0;max-height:none;margin-top:10px;overflow-y:auto;
+  -webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y;box-shadow:none}
+.combo.sheet .opt{padding:15px 14px;font-size:15px}
+.combo.sheet .count{order:3;margin-top:8px}
+.combo.sheet .add-btn{order:4;flex:none}
+.combo.sheet .add-warn,.combo.sheet .corr-btn,.combo.sheet .corr-box,.combo.sheet .add-box{display:none!important}
+.combo.sheet .list{order:2}.combo.sheet .field{order:1}.combo.sheet .sheet-head{order:0}
 </style>
 </head>
 <body>
@@ -625,7 +641,7 @@ input::placeholder,textarea::placeholder{color:#62788D}
    Mientras esté vacío, el formulario funciona en MODO PRUEBA (no envía).
    ===================================================================== */
 const CONFIG = {
-  SCRIPT_URL: "https://script.google.com/macros/s/AKfycbzUWsDbrD9mmnW06QBbMxlZ-_uHPp740XjjL4b6Q2HZIZxgHTaAq0ha4v3VMrv1J37zCQ/exec",
+  SCRIPT_URL: "https://script.google.com/macros/s/AKfycbyxtihdisj0w_q0_Mhy68Q4qBApX6OBrmQQlW8jWNrhSCGHV8XlI0VJpKQtZyXcJRId9g/exec",
   CORREO_APROBACION: "seguridad_antapite@sierrasungroup.com"
 };
 CONFIG.SCRIPT_URL = (CONFIG.SCRIPT_URL||"").trim();
@@ -738,6 +754,7 @@ function distancia(a,b){ const m=a.length,n=b.length; let d=Array.from({length:n
   for(let i=1;i<=m;i++){ let prev=d[0]; d[0]=i; for(let j=1;j<=n;j++){ const t=d[j]; d[j]=Math.min(d[j]+1,d[j-1]+1,prev+(a[i-1]===b[j-1]?0:1)); prev=t; } } return d[n]; }
 const correccionPequena = (a,b) => distancia(a,b) <= Math.max(3, Math.round(a.length*0.2));
 const keyOf = (tipo,v) => norm(tipo==="actividad" ? String(v).replace(/^\d+\s+/,"") : v).replace(/[^a-z0-9ñ]/g,"");
+function esMovil(){ return matchMedia("(pointer:coarse)").matches || innerWidth<760; }
 function Combo(el,{tipo,label,items,placeholder,addLabel,numerar=true,agregar=true}){
   let all = items.map(v=>({v,estado:"base"}));
   let value = "", active = -1, shown = [];
@@ -761,8 +778,14 @@ function Combo(el,{tipo,label,items,placeholder,addLabel,numerar=true,agregar=tr
     }).join("");
     cnt.textContent = value ? "" : `${shown.length} de ${all.length} opciones`;
   };
-  const open = () => {el.classList.add("open");inp.setAttribute("aria-expanded","true");render(value?"":inp.value)};
-  const close = () => {el.classList.remove("open");inp.setAttribute("aria-expanded","false");active=-1;if(inp.value!==value)inp.value=value;};
+  /* En celular y tablet la lista se abre a pantalla completa (como las apps): se desplaza con el dedo de forma natural */
+  const head=document.createElement("div"); head.className="sheet-head"; head.innerHTML=`<b>${esc(label)}</b><button type="button" class="sheet-x">Cerrar</button>`;
+  el.insertBefore(head, el.firstChild);
+  const open = () => {el.classList.add("open"); if(esMovil()){el.classList.add("sheet");document.documentElement.classList.add("noscroll");}
+    inp.setAttribute("aria-expanded","true");render(value?"":inp.value)};
+  const close = () => {el.classList.remove("open","sheet");if(!document.querySelector(".combo.sheet"))document.documentElement.classList.remove("noscroll");
+    inp.setAttribute("aria-expanded","false");active=-1;if(inp.value!==value)inp.value=value;};
+  head.querySelector(".sheet-x").addEventListener("click",()=>{close();inp.blur()});
   const pick = v => {value=v;inp.value=v;el.classList.toggle("has-value",!!v);close();cnt.textContent="";el.dispatchEvent(new Event("change",{bubbles:true}))};
   const say = (msg,bad) => {warn.textContent=msg;warn.className="add-warn show"+(bad?" bad":"")};
 
@@ -833,7 +856,7 @@ function Combo(el,{tipo,label,items,placeholder,addLabel,numerar=true,agregar=tr
     if(o.dataset.add){const q=inp.value;close();openAdd(q)} else pick(shown[+o.dataset.i].v);
   });
   document.addEventListener("pointerdown",e=>{if(!el.contains(e.target))close()});
-  inp.addEventListener("blur",()=>setTimeout(()=>{if(!el.contains(document.activeElement)&&!el.matches(":hover"))close()},200));
+  inp.addEventListener("blur",()=>setTimeout(()=>{if(el.classList.contains("sheet"))return; if(!el.contains(document.activeElement)&&!el.matches(":hover"))close()},200));
   el.querySelector(".clear").addEventListener("click",()=>{pick("");inp.focus()});
   const ab=el.querySelector(".add-btn")||document.createElement("button"), box=el.querySelector(".add-box"), bi=box.querySelector("input");
   const openAdd=q=>{box.classList.add("show");ab.style.display="none";bi.value=(q||"").toUpperCase();
@@ -1232,15 +1255,15 @@ const auditadosLocal = () => LS.get("reg_aud_local",[]);
 async function buscarPetar(nTxt){
   const n = numeroDe(nTxt); if(!n) return {error:"Escriba un número válido (ej. 8947)."};
   const idx = LS.get("reg_indice",{petar:[],auditados:[]});
-  let p = (idx.petar||[]).find(x=>x.n===n), aud = ((idx.auditados||[]).find(x=>x[0]===n)||[])[1]||"", fuente="teléfono";
+  let elim=null, p = (idx.petar||[]).find(x=>x.n===n), aud = ((idx.auditados||[]).find(x=>x[0]===n)||[])[1]||"", fuente="teléfono";
   if(!CONFIG.SCRIPT_URL){ // modo prueba
     p = p || {n,id:"ID-"+n,cod:`ID-${n}-Mina-8-17/12/26`,uni:"SIERRA ANTAPITE",area:"Mina",emp:"SIERRA",zona:"Mina",lab:"Nv3130",act:"8 REHABILITACIÓN DE LABORES ANTIGUAS Y/O LABORES PARALIZADAS TEMPORALMENTE",f:"17/12/2026",tur:"DIA",ver:"TUMIALAN DE LA CRUZ PABLO ALBERTO"};
   } else if(navigator.onLine){
-    try{ const j = await getJSON({accion:"petar",n}); if(j.ok){ fuente="nube"; if(j.encontrado){p=j.petar;aud=j.auditado||aud;} else if(!p) p=null; } }
+    try{ const j = await getJSON({accion:"petar",n}); if(j.ok){ fuente="nube"; if(j.encontrado){p=j.petar;aud=j.auditado||aud;} else if(j.eliminado){p=null;elim=j;} else if(!p) p=null; } }
     catch(e){ console.warn("Búsqueda en línea falló, se usa el índice del teléfono",e); }
   }
   const loc = auditadosLocal().find(x=>x[0]===n); if(!aud && loc) aud = loc[1];
-  return {n,p,aud,fuente};
+  return {n,p,aud,fuente,eliminado:!!elim,codigo:elim&&elim.codigo};
 }
 
 let audSel = null; // PETAR encontrado
@@ -1257,6 +1280,12 @@ async function hacerBusqueda(){
   $("#btnBuscar").disabled=true; $("#audFicha").innerHTML='<div class="ficha warn">Buscando…</div>';
   const r = await buscarPetar(v); $("#btnBuscar").disabled=false; audSel=null;
   if(r.error){ $("#audFicha").innerHTML=`<div class="ficha bad">${esc(r.error)}</div>`; updateAud(); return; }
+  if(!r.p && r.eliminado){
+    $("#audFicha").innerHTML=`<div class="ficha bad"><h4>⛔ El PETAR ${r.n} fue eliminado de la base de datos</h4>
+      Seguridad lo borró del registro (código entregado: <b>${esc(r.codigo||("ID-"+r.n))}</b>). Ya no se audita ni cuenta como pendiente.<br>
+      Si el trabajo sí se hizo, el colaborador debe <b>registrarlo de nuevo</b>: recibirá un N° nuevo (los N° borrados nunca se repiten).</div>`;
+    updateAud(); return;
+  }
   if(!r.p){
     const idx=LS.get("reg_indice",null);
     $("#audFicha").innerHTML=`<div class="ficha bad"><h4>❌ PETAR ${r.n} no encontrado</h4>
@@ -1435,13 +1464,23 @@ function roosterDe(f){ const e=miEstado(); return e ? (e.roosters||[]).find(r=>r
 function vencidos(){ const e=miEstado(); return e ? (e.pendientes||[]).filter(p=>p.plazo && Date.now()>new Date(p.plazo)) : []; }
 function bloqueadoRooster(){ const e=miEstado(); return !!(e && (e.bloqueado || (e.roosters||[]).some(r=>r.b))); }
 
+let consultaN=0; var buscandoGuardia="";
 async function refrescarEstado(){
   const dni=dniVal(); if(!DNI_RE.test(dni)) { pintarEstado(); return; }
   if(!estado || estado.dni!==dni) estado = estadoVacio(dni);
-  if(CONFIG.SCRIPT_URL && navigator.onLine){
+  const enLinea = CONFIG.SCRIPT_URL && navigator.onLine;
+  buscandoGuardia = enLinea ? dni : "";
+  pintarEstado();                                  // muestra al instante lo guardado en el teléfono
+  if(enLinea){
+    const yo=++consultaN;
+    setTimeout(()=>{ if(yo===consultaN && buscandoGuardia===dni){ buscandoGuardia=""; pintarEstado(); } },7000); // si la nube tarda, deja llenar
+    if(roosterDe($("#fecha").value||hoy())) $("#roosterInfo").insertAdjacentHTML("beforeend",'<div class="hint" id="rCargando">⟳ Verificando con la nube…</div>');
     try{ const j=await getJSON({accion:"colaborador",dni,correo:$("#correo").value.trim().toLowerCase()});
+      if(yo!==consultaN || dniVal()!==dni) return;    // ya escribió otro DNI: se ignora la respuesta vieja
       if(j.ok){ const locales=(estado.pendientes||[]).filter(p=>!p.n); estado={dni,correo:j.correo,roosters:j.roosters,bloqueado:j.bloqueado,pendientes:[...j.pendientes,...locales]}; } }
     catch(e){ console.warn("Estado del colaborador: se usa el guardado",e); }
+    const rc=$("#rCargando"); if(rc) rc.remove();
+    if(yo===consultaN) buscandoGuardia="";
   }
   guardarEstado();
 }
@@ -1455,6 +1494,7 @@ function pintarEstado(){
     info.innerHTML=`<div class="rinfo">📅 ${fmt(r.d)} → ${fmt(r.h)}<span class="k">Correcciones: ${r.k||0} de 2</span></div><button type="button" class="lnk2" id="lnkCorr">✏️ Corregir mi guardia</button>`;
     $("#lnkCorr").onclick=()=>{ $("#rDesde").value=r.d; $("#rHasta").value=r.h; edit.style.display=""; $("#lnkCorr").remove(); };
     edit.style.display="none"; }
+  else if(buscandoGuardia===dni){ info.innerHTML='<div class="rinfo">⟳ Buscando su guardia…</div>'; edit.style.display="none"; }
   else { info.innerHTML=`<div class="rinfo bad">No tiene guardia registrada para el ${f.split("-").reverse().join("/")}. Indíquela:</div>`;
     if(!$("#rDesde").value){ $("#rDesde").value=f; $("#rHasta").value=sumaDias(f,13); } edit.style.display=""; }
   // bloqueo por PETAR vencidos
