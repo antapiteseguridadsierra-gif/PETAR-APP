@@ -1,6 +1,6 @@
 /* Service worker: guarda la app en el teléfono para abrirla sin internet.
    Cuando cambies index.html, sube el número de VERSION para que los teléfonos se actualicen. */
-const VERSION = "petar-registro-v8";
+const VERSION = "petar-registro-v9";
 const APP = ["./", "./index.html", "./manifest.json", "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png"];
 
 self.addEventListener("install", e => {
